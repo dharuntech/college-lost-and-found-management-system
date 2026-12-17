@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Submit a Found Item · CampusFind</title>
+    <meta
+      name="description"
+      content="Find belongings turned in on campus and contact the administrator holding your item. No student account needed."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="submit">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page-soft" id="main">
+      <div class="submission-wrap container">
+        <section class="card success-panel" id="successPanel" hidden>
+          <span class="success-mark" data-icon="check-circle"></span>
+          <h1>Submission recorded</h1>
+          <p>Keep this reference for any follow-up with campus staff.</p>
+          <div class="reference">
+            <span>Submission reference</span><strong id="refNumber"></strong
+            ><button type="button" class="icon-btn" id="copyRef" aria-label="Copy reference">
+              <span data-icon="copy"></span>
+            </button>
+          </div>
+          <p class="form-note" id="successMessage"></p>
+          <div class="btn-row">
+            <a class="btn btn-outline" href="/">Back home</a
+            ><a class="btn btn-primary" href="/found-items.html">Browse Found Items</a>
+          </div>
+        </section>
+        <div id="formCard">
+          <h1>Submit a Found Item</h1>
+          <p class="intro">
+            Hand the item to a campus administrator or faculty member before you submit. They’ll confirm
+            receipt before it can be listed.
+          </p>
+          <div class="auth-step-bar" id="linkedLostBanner" hidden>
+            <span id="linkedLostText"></span>
+            <a href="/student/lost-items.html">View Lost Items</a>
+          </div>
+          <form id="submitForm" enctype="multipart/form-data">
+            <section class="card">
+              <h2><span data-icon="box"></span> Item information</h2>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="itemName">Item name *</label
+                  ><input
+                    id="itemName"
+                    name="itemName"
+                    type="text"
+                    placeholder="e.g. Blue backpack"
+                    required
+                    maxlength="180"
+                  />
+                </div>
+                <div class="field">
+                  <label for="categoryId">Category *</label
+                  ><select id="categoryId" name="categoryId" required>
+                    <option value="">Loading categories…</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="brand">Brand <span class="optional">(optional)</span></label
+                  ><input type="text" id="brand" name="brand" maxlength="120" placeholder="Item brand" />
+                </div>
+                <div class="field">
+                  <label for="colour">Colour <span class="optional">(optional)</span></label
+                  ><input type="text" id="colour" name="colour" maxlength="80" placeholder="Item colour" />
+                </div>
+                <div class="field span-2">
+                  <label for="description">Item description *</label
+                  ><textarea
+                    id="description"
+                    name="description"
+                    minlength="10"
+                    maxlength="2000"
+                    placeholder="Describe the item’s appearance, size and condition."
+                    required
+                  ></textarea
+                  ><span class="hint"
+                    >This may appear publicly. Leave out personal contact information and any sensitive
+                    details.</span
+                  >
+                </div>
+                <div class="field span-2">
+                  <label for="identifyingDetails">General identifying details *</label
+                  ><input
+                    id="identifyingDetails"
+                    name="identifyingDetails"
+                    type="text"
+                    placeholder="e.g. A sticker on the side pocket"
+                    maxlength="500"
+                    required
+                  /><span class="hint">Only staff will see this field.</span>
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <h2><span data-icon="pin"></span> Where and when</h2>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="foundLocation">Location where found *</label
+                  ><input
+                    type="text"
+                    name="foundLocation"
+                    id="foundLocation"
+                    maxlength="255"
+                    required
+                    placeholder="e.g. Central Library, reading room"
+                  />
+                </div>
+                <div class="field">
+                  <label for="foundDate">Date found *</label
+                  ><input type="date" name="foundDate" id="foundDate" required />
+                </div>
+                <div class="field">
+                  <label for="foundTime">Approximate time found *</label
+                  ><input type="time" name="foundTime" id="foundTime" required />
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <h2><span data-icon="camera"></span> Item photographs *</h2>
+              <p class="hint">
+                Upload at least one clear photo. Cover personal information such as names, ID numbers and
+                addresses.
+              </p>
+              <div id="picker"></div>
+            </section>
+            <section class="card">
+              <h2><span data-icon="user"></span> Your details</h2>
+              <p class="hint">Visible only to administrators for follow-up.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="finderName">Full name *</label
+                  ><input
+                    type="text"
+                    id="finderName"
+                    name="finderName"
+                    required
+                    maxlength="150"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="field">
+                  <label for="finderRegisterNumber"
+                    >Student register number <span class="optional">(if applicable)</span></label
+                  ><input type="text" id="finderRegisterNumber" name="finderRegisterNumber" maxlength="60" />
+                </div>
+                <div class="field">
+                  <label for="finderDepartment">Department *</label
+                  ><input
+                    type="text"
+                    id="finderDepartment"
+                    name="finderDepartment"
+                    required
+                    maxlength="120"
+                  />
+                </div>
+                <div class="field">
+                  <label for="finderPhone">Contact number *</label
+                  ><input
+                    type="tel"
+                    id="finderPhone"
+                    name="finderPhone"
+                    required
+                    maxlength="40"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
+            </section>
+            <section class="card">
+              <h2><span data-icon="office"></span> Physical handover</h2>
+              <div class="field">
+                <label for="selectedAdminId">Administrator or faculty member who received the item *</label
+                ><select id="selectedAdminId" name="selectedAdminId" required>
+                  <option value="">Loading staff…</option>
+                </select>
+              </div>
+              <div class="form-note" id="adminInfo" hidden></div>
+              <label class="check-row"
+                ><input type="checkbox" name="alreadyHandedOver" required />I have handed the physical item to
+                the selected staff member.</label
+              >
+            </section>
+            <div class="form-error hidden" id="formError" role="alert"></div>
+            <div class="submit-actions">
+              <a class="btn btn-ghost" href="/">Cancel</a
+              ><button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                Submit Found Item <span data-icon="arrow"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

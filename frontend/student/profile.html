@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Profile · CampusFind</title>
+    <meta
+      name="description"
+      content="View and update your CampusFind student profile and track your found-item submissions."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="student-profile">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page-soft" id="main" style="padding: 36px 0 64px">
+      <div class="container">
+        <div style="margin-bottom: 24px">
+          <h1>Student Profile</h1>
+          <p class="intro" style="margin: 6px 0 0">Manage your campus profile and review your found-item submissions.</p>
+        </div>
+
+        <div class="profile-grid">
+          <section class="card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <h2 style="margin: 0">Account Summary</h2>
+              <span class="ref-pill" id="profileRef">—</span>
+            </div>
+            <dl class="profile-meta" id="profileMeta">
+              <div><dt>Email</dt><dd id="metaEmail">—</dd></div>
+              <div><dt>Account Status</dt><dd id="metaStatus">—</dd></div>
+              <div><dt>Email Verification</dt><dd id="metaVerified">—</dd></div>
+              <div><dt>Created At</dt><dd id="metaCreated">—</dd></div>
+              <div><dt>Last Login</dt><dd id="metaLastLogin">—</dd></div>
+            </dl>
+          </section>
+
+          <section class="card">
+            <h2 style="margin-top: 0">Edit Profile Details</h2>
+            <form id="studentProfileForm">
+              <div class="form-error hidden" id="profileError" role="alert"></div>
+              <div class="field">
+                <label for="profFullName">Full Name *</label>
+                <input type="text" id="profFullName" name="fullName" maxlength="150" required />
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="profDepartment">Department</label>
+                  <input type="text" id="profDepartment" name="department" maxlength="120" placeholder="e.g. Computer Science" />
+                </div>
+                <div class="field">
+                  <label for="profRegisterNumber">Register Number</label>
+                  <input type="text" id="profRegisterNumber" name="registerNumber" maxlength="60" placeholder="e.g. 22CS045" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card" id="submissions" style="margin-top: 26px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px">
+            <h2 style="margin: 0">My Found-Item Submissions</h2>
+            <a class="btn btn-primary" href="/submit-found-item.html">Submit Found Item</a>
+          </div>
+          <div class="table-wrap" id="profileSubmissionsBox">
+            <div class="loading-block">
+              <div class="spinner"></div>
+              Loading your submissions…
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

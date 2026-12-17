@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Administrator Login · CampusFind</title>
+    <meta
+      name="description"
+      content="Find belongings turned in on campus and contact the administrator holding your item. No student account needed."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="admin-login">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page-soft login-page" id="main">
+      <section class="card login-card">
+        <span class="login-lock" data-icon="shield"></span>
+        <h1>Admin Login</h1>
+        <p>Sign in with your campus administrator account.</p>
+        <form id="loginForm">
+          <div class="form-error hidden" id="loginError" role="alert"></div>
+          <div class="field">
+            <label for="fullName">Admin Name</label>
+            <div class="input-wrap">
+              <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#user" /></svg
+              ><input
+                type="text"
+                name="fullName"
+                id="fullName"
+                maxlength="150"
+                required
+                autocomplete="name"
+                placeholder="Your registered full name"
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Official Admin Email</label>
+            <div class="input-wrap">
+              <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#mail" /></svg
+              ><input
+                type="email"
+                name="email"
+                id="email"
+                maxlength="190"
+                required
+                autocomplete="username"
+                placeholder="admin@campus.edu"
+              />
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Admin Password</label>
+            <div class="input-wrap">
+              <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#lock" /></svg
+              ><input
+                type="password"
+                name="password"
+                id="password"
+                maxlength="72"
+                required
+                autocomplete="current-password"
+                placeholder="Enter your administrator password"
+              /><button type="button" class="icon-btn" id="reveal" aria-label="Show password">
+                <span data-icon="eye"></span>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+            Login to Admin Portal <span data-icon="arrow"></span>
+          </button>
+        </form>
+        <div class="login-bottom">
+          Looking for an item? <a href="/found-items.html">Browse Found Items</a>
+        </div>
+      </section>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

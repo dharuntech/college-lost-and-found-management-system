@@ -1,0 +1,5 @@
+# Apply together with docker-compose.yml only for an empty demonstration database.
+services:
+  mysql:
+    volumes:
+      - ./database/sample-data.sql:/docker-entrypoint-initdb.d/02-sample-data.sql:ro

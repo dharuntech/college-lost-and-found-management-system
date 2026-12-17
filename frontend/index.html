@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Campus Lost &amp; Found · CampusFind</title>
+    <meta
+      name="description"
+      content="Find belongings turned in on campus and contact the administrator holding your item. No student account needed."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="home">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1>
+              Lost something<br /><span
+                >on
+                <span class="underlined"
+                  >campus?<svg viewBox="0 0 312 18" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      d="M3 13Q110 -6 299 8Q309 10 308 13Q306 14 300 14Q142 5 7 18Q-3 18 3 13"
+                      fill="#ffc13d"
+                    /></svg></span
+              ></span>
+            </h1>
+            <p>
+              Search for items found around campus and connect directly with the staff member holding yours.
+            </p>
+            <form class="search-box hero-search" action="/found-items.html" method="get" role="search">
+              <svg class="icon" width="23" height="23" aria-hidden="true">
+                <use href="/assets/images/icons.svg#search" />
+              </svg>
+              <input
+                type="search"
+                name="search"
+                aria-label="Search by item name or ID"
+                placeholder="Search by item name or ID..."
+                maxlength="120"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+          </div>
+          <figure class="hero-art">
+            <img
+              src="/assets/images/campus.webp"
+              width="1248"
+              height="832"
+              fetchpriority="high"
+              alt="A blue backpack, headphones and keys beside a magnifying glass on campus"
+            />
+          </figure>
+        </div>
+      </section>
+      <section class="container latest" aria-labelledby="recent-title">
+        <div class="section-title">
+          <h2 id="recent-title">Recently Found Items</h2>
+          <a class="text-link" href="/found-items.html"
+            >View all items
+            <svg class="icon" width="19" height="19" aria-hidden="true">
+              <use href="/assets/images/icons.svg#arrow" /></svg
+          ></a>
+        </div>
+        <div id="latestItems" class="item-grid" aria-live="polite">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading recent items…
+          </div>
+        </div>
+      </section>
+      <section class="how" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+          <h2 id="how-title">How it works</h2>
+          <div class="steps">
+            <article>
+              <span class="step-mark" data-icon="search"></span>
+              <div>
+                <h3>Search found items</h3>
+                <p>Browse photographs or narrow your search by category, date, or campus location.</p>
+              </div>
+            </article>
+            <article>
+              <span class="step-mark" data-icon="phone"></span>
+              <div>
+                <h3>Contact the administrator</h3>
+                <p>Open the listing to find the staff member’s phone number, office and visiting hours.</p>
+              </div>
+            </article>
+            <article>
+              <span class="step-mark" data-icon="box"></span>
+              <div>
+                <h3>Pick up in person</h3>
+                <p>
+                  Visit their office with the item ID. Staff will check ownership and return your belongings
+                  in person.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="container found-strip">
+        <div>
+          <h2>Found something on campus?</h2>
+          <p>Hand it to a staff member first, then submit the item details and a photo.</p>
+        </div>
+        <a class="btn btn-outline" href="/submit-found-item.html"
+          ><span data-icon="plus"></span> Submit Found Item</a
+        >
+      </section>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

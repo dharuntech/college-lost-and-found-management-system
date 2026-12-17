@@ -1,0 +1,45 @@
+# Fresh college installation. To load the optional fixtures, add -f docker-compose.demo.yml on first start.
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Choose a MySQL root password}
+      MYSQL_ROOT_HOST: localhost
+      MYSQL_DATABASE: campus_lost_found
+      MYSQL_USER: campus_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Choose a separate database user password}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/grants.sql:/docker-entrypoint-initdb.d/03-grants.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=tcp -h 127.0.0.1 -u campus_app -D campus_lost_found -e 'SELECT COUNT(*) FROM item_categories' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+      start_period: 15s
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: "jdbc:mysql://mysql:3306/campus_lost_found?serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true"
+      DB_USERNAME: campus_app
+      DB_PASSWORD: ${DB_PASSWORD:?Configure DB_PASSWORD}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CAMPUS_TIME_ZONE: ${CAMPUS_TIME_ZONE:-UTC}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-12}
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "127.0.0.1:${SERVER_PORT:-8080}:8080"
+    volumes:
+      - item-photos:/app/uploads
+volumes:
+  mysql-data:
+  item-photos:

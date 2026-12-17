@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Dashboard · CampusFind</title>
+    <meta
+      name="description"
+      content="Search found items on campus, view administrator contacts, and track your found-item submissions."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="student-dashboard">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main id="main">
+      <section class="student-hero">
+        <div class="container">
+          <div class="student-hero-row">
+            <div>
+              <span class="ref-pill" id="studentRefBadge">Student Portal</span>
+              <h1 id="studentWelcome">Welcome back</h1>
+              <p id="studentSubtitle">Search found items or submit an item you turned in to campus staff.</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-outline" href="/student/profile.html">My Profile</a>
+              <a class="btn btn-primary" href="/submit-found-item.html">Submit Found Item</a>
+            </div>
+          </div>
+          <form class="search-box hero-search" style="margin-top: 22px; max-width: 680px" action="/found-items.html" method="get" role="search">
+            <svg class="icon" width="23" height="23" aria-hidden="true">
+              <use href="/assets/images/icons.svg#search" />
+            </svg>
+            <input
+              type="search"
+              name="search"
+              aria-label="Search by item name or ID"
+              placeholder="Search found items by name or ID..."
+              maxlength="120"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="container student-section" aria-labelledby="recent-title">
+        <div class="section-title">
+          <h2 id="recent-title">Recently Found Items</h2>
+          <a class="text-link" href="/found-items.html"
+            >View all items
+            <svg class="icon" width="19" height="19" aria-hidden="true">
+              <use href="/assets/images/icons.svg#arrow" /></svg
+          ></a>
+        </div>
+        <div id="latestItems" class="item-grid" aria-live="polite">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading recent items…
+          </div>
+        </div>
+      </section>
+
+      <section class="container student-section" aria-labelledby="dash-notif-title">
+        <div class="section-title">
+          <h2 id="dash-notif-title">Notifications <span class="ref-pill" id="dashUnreadPill" style="margin-left:8px;display:none"></span></h2>
+          <a class="text-link" href="/student/notifications.html"
+            >All notifications
+            <svg class="icon" width="19" height="19" aria-hidden="true">
+              <use href="/assets/images/icons.svg#arrow" /></svg
+          ></a>
+        </div>
+        <div class="card" id="dashNotificationsBox">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading notifications…
+          </div>
+        </div>
+      </section>
+
+      <section class="container student-section" aria-labelledby="my-lost-title">
+        <div class="section-title">
+          <h2 id="my-lost-title">My Lost Reports</h2>
+          <div style="display:flex;align-items:center;gap:14px">
+            <a class="btn btn-outline" href="/student/report-lost-item.html">Report Lost Item</a>
+            <a class="text-link" href="/student/lost-items.html"
+              >Browse lost items
+              <svg class="icon" width="19" height="19" aria-hidden="true">
+                <use href="/assets/images/icons.svg#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="card table-wrap" id="studentLostReportsBox">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading your lost reports…
+          </div>
+        </div>
+      </section>
+
+      <section class="container student-section" aria-labelledby="my-submissions-title">
+        <div class="section-title">
+          <h2 id="my-submissions-title">My Recent Submissions</h2>
+          <a class="text-link" href="/student/profile.html#submissions"
+            >Full history
+            <svg class="icon" width="19" height="19" aria-hidden="true">
+              <use href="/assets/images/icons.svg#arrow" /></svg
+          ></a>
+        </div>
+        <div class="card table-wrap" id="studentSubmissionsBox">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading your submissions…
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

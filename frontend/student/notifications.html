@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Notifications · CampusFind</title>
+    <meta name="description" content="In-app notifications for your lost item reports." />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="student-notifications">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main class="page-soft" id="main" style="padding:36px 0 64px">
+      <div class="container">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px">
+          <div>
+            <h1>Notifications</h1>
+            <p class="intro" style="margin:6px 0 0" id="notifSummary">Match updates and physical receipt confirmations from campus staff.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="markAllReadBtn">Mark all as read</button>
+        </div>
+        <div class="card" id="notificationsHost">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading notifications…
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

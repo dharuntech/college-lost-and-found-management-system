@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lost Items · CampusFind</title>
+    <meta
+      name="description"
+      content="Browse active lost item reports on campus, report a lost item, or notify the owner if you found their item."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="lost-items">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main id="main" class="directory">
+      <section class="directory-head">
+        <div class="container">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+            <div>
+              <h1>Lost Items</h1>
+              <p>Browse active lost item reports or report an item you misplaced on campus.</p>
+            </div>
+            <a class="btn btn-primary" href="/student/report-lost-item.html">
+              <span data-icon="plus"></span> Report Lost Item
+            </a>
+          </div>
+          <form id="lostFilters" role="search" style="margin-top:18px">
+            <div class="finder-tools">
+              <div class="search-box">
+                <svg class="icon" width="22" height="22" aria-hidden="true">
+                  <use href="/assets/images/icons.svg#search" /></svg
+                ><input
+                  type="search"
+                  name="search"
+                  id="lostSearch"
+                  maxlength="120"
+                  placeholder="Search lost items by name or LOST-ID..."
+                  aria-label="Search lost items"
+                  autocomplete="off"
+                /><button type="submit" class="btn btn-primary">Search</button>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <select id="lostCategory" name="categoryId" aria-label="Filter by category" style="min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff">
+                  <option value="">All categories</option>
+                </select>
+                <input
+                  id="lostLocation"
+                  name="location"
+                  type="text"
+                  maxlength="120"
+                  placeholder="Filter by location..."
+                  aria-label="Filter by location"
+                  style="min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff"
+                />
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="container" style="padding:28px 0 60px">
+        <p id="lostResultCount" style="color:var(--sub);margin:0 0 18px"></p>
+        <div id="lostItemsGrid" class="item-grid" aria-live="polite">
+          <div class="loading-block">
+            <div class="spinner"></div>
+            Loading lost item reports…
+          </div>
+        </div>
+        <div id="lostPagination" class="pagination" style="margin-top:28px"></div>
+      </section>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

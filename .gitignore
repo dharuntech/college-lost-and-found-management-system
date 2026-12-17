@@ -1,0 +1,18 @@
+# Local configuration, uploaded media and build products
+.env
+.env.*
+!.env.example
+uploads/
+backend/uploads/
+backend/target/
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+# Managed preview (not part of the standalone distribution)
+node_modules/
+.next/
+out/
+next-env.d.ts
+review-*.jpg
+public/downloads/*.zip

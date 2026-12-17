@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign In · CampusFind</title>
+    <meta
+      name="description"
+      content="Sign in to CampusFind as a student or administrator to search found items and manage campus custody records."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="login">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header login-header" id="siteHeader"></header>
+    <main class="page-soft login-page login-page-redesign" id="main">
+      <section class="card auth-split" aria-labelledby="loginHeading">
+        <div class="auth-media">
+          <img
+            src="/assets/images/login-campus.jpg"
+            alt="Students turning in a found laptop at the Campus Lost & Found Information & Service Center"
+          />
+          <div class="auth-media-caption">
+            <h2>Lost something on campus?</h2>
+            <p>Find your way back to what matters.</p>
+            <ul class="auth-features">
+              <li><span data-icon="search"></span> Easy Item Search</li>
+              <li><span data-icon="shield"></span> Verified Campus Staff</li>
+              <li><span data-icon="check-circle"></span> Secure Item Handling</li>
+            </ul>
+          </div>
+        </div>
+        <div class="auth-panel">
+          <div class="auth-panel-head">
+            <h1 id="loginHeading">Welcome to CampusFind</h1>
+            <p>Sign in to access your campus lost &amp; found portal.</p>
+          </div>
+          <div class="role-tabs" role="tablist" aria-label="Account type">
+            <button
+              type="button"
+              class="role-tab"
+              role="tab"
+              id="tabStudent"
+              aria-selected="true"
+              aria-controls="panelStudent"
+            >
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              <span>Student</span>
+            </button>
+            <button
+              type="button"
+              class="role-tab"
+              role="tab"
+              id="tabAdmin"
+              aria-selected="false"
+              aria-controls="panelAdmin"
+            >
+              <svg class="icon" width="18" height="18" aria-hidden="true">
+                <use href="/assets/images/icons.svg#shield" />
+              </svg>
+              <span>Admin</span>
+            </button>
+          </div>
+
+          <div id="panelStudent" class="role-panel" role="tabpanel" aria-labelledby="tabStudent">
+            <form id="studentLoginForm">
+              <div class="form-error hidden" id="studentLoginError" role="alert"></div>
+              <div class="field">
+                <label for="studentName">Full Name</label>
+                <div class="input-wrap">
+                  <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#user" /></svg
+                  ><input
+                    type="text"
+                    id="studentName"
+                    name="fullName"
+                    maxlength="150"
+                    required
+                    autocomplete="name"
+                    placeholder="Enter your full name"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="studentEmail">Student Email ID</label>
+                <div class="input-wrap">
+                  <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#mail" /></svg
+                  ><input
+                    type="email"
+                    id="studentEmail"
+                    name="email"
+                    maxlength="190"
+                    required
+                    autocomplete="email"
+                    placeholder="name@college.edu"
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block auth-submit" id="studentLoginBtn">
+                Continue as Student <span data-icon="arrow"></span>
+              </button>
+            </form>
+          </div>
+
+          <div id="panelAdmin" class="role-panel" role="tabpanel" aria-labelledby="tabAdmin" hidden>
+            <form id="adminLoginForm">
+              <div class="form-error hidden" id="adminLoginError" role="alert"></div>
+              <div class="field">
+                <label for="adminName">Admin Name</label>
+                <div class="input-wrap">
+                  <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#user" /></svg
+                  ><input
+                    type="text"
+                    id="adminName"
+                    name="fullName"
+                    maxlength="150"
+                    required
+                    autocomplete="name"
+                    placeholder="Your registered full name"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="adminEmail">Official Admin Email</label>
+                <div class="input-wrap">
+                  <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#mail" /></svg
+                  ><input
+                    type="email"
+                    id="adminEmail"
+                    name="email"
+                    maxlength="190"
+                    required
+                    autocomplete="username"
+                    placeholder="admin@campus.edu"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="adminPassword">Admin Password</label>
+                <div class="input-wrap">
+                  <svg class="icon" width="19" height="19"><use href="/assets/images/icons.svg#lock" /></svg
+                  ><input
+                    type="password"
+                    id="adminPassword"
+                    name="password"
+                    maxlength="72"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Enter your administrator password"
+                  /><button type="button" class="icon-btn" id="revealAdminPw" aria-label="Show password">
+                    <span data-icon="eye"></span>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block auth-submit" id="adminSignInBtn">
+                Login to Admin Portal <span data-icon="arrow"></span>
+              </button>
+            </form>
+          </div>
+
+          <div class="auth-card-footer">
+            <p class="auth-security-note">
+              <span data-icon="lock"></span>
+              <span>Your campus account information is securely stored.</span>
+            </p>
+            <div class="auth-divider" aria-hidden="true"></div>
+            <p class="auth-system-note">CampusFind · Campus Lost &amp; Found Management System</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

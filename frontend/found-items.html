@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Found Items · CampusFind</title>
+    <meta
+      name="description"
+      content="Find belongings turned in on campus and contact the administrator holding your item. No student account needed."
+    />
+    <link rel="icon" href="/assets/images/logo.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/assets/fonts/plus-jakarta-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="/assets/css/public.css" />
+  </head>
+  <body data-page="found-items">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header" id="siteHeader"></header>
+    <main id="main" class="directory">
+      <section class="directory-head">
+        <div class="container">
+          <h1>Found Items</h1>
+          <p>Browse items currently held by campus staff.</p>
+          <form id="filters" role="search">
+            <div class="finder-tools">
+              <div class="search-box">
+                <svg class="icon" width="22" height="22" aria-hidden="true">
+                  <use href="/assets/images/icons.svg#search" /></svg
+                ><input
+                  type="search"
+                  name="search"
+                  id="search"
+                  maxlength="120"
+                  placeholder="Search by item name or ID..."
+                  aria-label="Search by item name or ID"
+                  autocomplete="off"
+                /><button type="submit" class="btn btn-primary">Search</button>
+              </div>
+              <button
+                type="button"
+                id="filterToggle"
+                class="btn btn-outline"
+                aria-expanded="false"
+                aria-controls="advanced"
+              >
+                <span data-icon="filters"></span> Filters <span id="filterCount"></span>
+              </button>
+            </div>
+            <div id="advanced" class="advanced" hidden>
+              <div class="field">
+                <label for="location">Found location</label
+                ><input
+                  id="location"
+                  name="location"
+                  type="text"
+                  maxlength="120"
+                  placeholder="e.g. Central Library"
+                />
+              </div>
+              <div class="field">
+                <label for="dateFrom">Found from</label><input type="date" id="dateFrom" name="dateFrom" />
+              </div>
+              <div class="field">
+                <label for="dateTo">Found to</label><input type="date" id="dateTo" name="dateTo" />
+              </div>
+              <button class="btn btn-primary" type="submit">Apply filters</button>
+              <button class="btn btn-ghost" id="clearExtra" type="button">Clear</button>
+            </div>
+          </form>
+          <div class="categories" id="categories" role="group" aria-label="Item category"></div>
+        </div>
+      </section>
+      <div class="container search-results">
+        <div class="results-header" id="resultsHeader">
+          <div class="row">
+            <h2 id="resultCount" aria-live="polite">Searching…</h2>
+            <button id="resetBtn" type="button" class="text-link" hidden>Clear all</button>
+          </div>
+          <label class="sort-box"
+            ><svg class="icon" width="17" height="17" aria-hidden="true">
+              <use href="/assets/images/icons.svg#sort" /></svg
+            ><select id="sort" aria-label="Sort items">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="found_desc">Recently found</option>
+              <option value="name">Name (A–Z)</option>
+            </select></label
+          >
+        </div>
+        <div class="item-grid" id="items"></div>
+        <nav id="pagination" class="pagination" aria-label="Found item pages"></nav>
+      </div>
+    </main>
+    <footer id="siteFooter" class="site-footer"></footer>
+    <script src="/assets/js/common.js"></script>
+    <script src="/assets/js/photographs.js"></script>
+    <script src="/assets/js/public.js"></script>
+  </body>
+</html>

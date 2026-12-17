@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!backend/
+!backend/pom.xml
+!backend/src/
+!backend/src/**
+!database/
+!database/photos/
+!database/photos/**
+!frontend/
+!frontend/**
